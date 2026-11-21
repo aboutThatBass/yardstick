@@ -1,0 +1,25 @@
+{
+    "id": "northern-hills",
+    "name": "Northern Hills Golf Club",
+    "location": "San Antonio, TX",
+    "holes": [
+        {
+            "number": 1,
+            "par": 4,
+            "yardages": {
+                "blue": 390,
+                "white": 350,
+                "red": 310
+            }
+        },
+        {
+            "number": 2,
+            "par": 3,
+            "yardages": {
+                "blue": 185,
+                "white": 160,
+                "red": 135
+            }
+        }
+    ]
+}
