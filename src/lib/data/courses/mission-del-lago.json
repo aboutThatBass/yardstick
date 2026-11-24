@@ -1,0 +1,415 @@
+{
+    "id": "mission-del-lago",
+    "name": "Mission Del Lago Golf Course",
+    "location": "San Antonio, TX",
+    "courseRatings": {
+        "gold": 72.6,
+        "blue": 69.9,
+        "white": 67.6,
+        "red": 70.6
+    },
+    "slopes": {
+        "gold": 132,
+        "blue": 123,
+        "white": 121,
+        "red": 117
+    },
+    "holes": [
+        {
+            "number": 1,
+            "par": 4,
+            "tees": {
+                "gold": {
+                    "yardage": 391,
+                    "strokeIndex": 15
+                },
+                "blue": {
+                    "yardage": 348,
+                    "strokeIndex": 15
+                },
+                "white": {
+                    "yardage": 314,
+                    "strokeIndex": 15
+                },
+                "red": {
+                    "yardage": 297,
+                    "strokeIndex": 15
+                }
+            }
+        },
+        {
+            "number": 2,
+            "par": 5,
+            "tees": {
+                "gold": {
+                    "yardage": 561,
+                    "strokeIndex": 7
+                },
+                "blue": {
+                    "yardage": 514,
+                    "strokeIndex": 7
+                },
+                "white": {
+                    "yardage": 486,
+                    "strokeIndex": 7
+                },
+                "red": {
+                    "yardage": 463,
+                    "strokeIndex": 7
+                }
+            }
+        },
+        {
+            "number": 3,
+            "par": 4,
+            "tees": {
+                "gold": {
+                    "yardage": 459,
+                    "strokeIndex": 3
+                },
+                "blue": {
+                    "yardage": 389,
+                    "strokeIndex": 3
+                },
+                "white": {
+                    "yardage": 359,
+                    "strokeIndex": 3
+                },
+                "red": {
+                    "yardage": 330,
+                    "strokeIndex": 3
+                }
+            }
+        },
+        {
+            "number": 4,
+            "par": 4,
+            "tees": {
+                "gold": {
+                    "yardage": 412,
+                    "strokeIndex": 5
+                },
+                "blue": {
+                    "yardage": 367,
+                    "strokeIndex": 5
+                },
+                "white": {
+                    "yardage": 337,
+                    "strokeIndex": 5
+                },
+                "red": {
+                    "yardage": 307,
+                    "strokeIndex": 5
+                }
+            }
+        },
+        {
+            "number": 5,
+            "par": 3,
+            "tees": {
+                "gold": {
+                    "yardage": 168,
+                    "strokeIndex": 17
+                },
+                "blue": {
+                    "yardage": 116,
+                    "strokeIndex": 17
+                },
+                "white": {
+                    "yardage": 98,
+                    "strokeIndex": 17
+                },
+                "red": {
+                    "yardage": 84,
+                    "strokeIndex": 17
+                }
+            }
+        },
+        {
+            "number": 6,
+            "par": 4,
+            "tees": {
+                "gold": {
+                    "yardage": 435,
+                    "strokeIndex": 1
+                },
+                "blue": {
+                    "yardage": 375,
+                    "strokeIndex": 1
+                },
+                "white": {
+                    "yardage": 359,
+                    "strokeIndex": 1
+                },
+                "red": {
+                    "yardage": 321,
+                    "strokeIndex": 1
+                }
+            }
+        },
+        {
+            "number": 7,
+            "par": 4,
+            "tees": {
+                "gold": {
+                    "yardage": 417,
+                    "strokeIndex": 11
+                },
+                "blue": {
+                    "yardage": 374,
+                    "strokeIndex": 11
+                },
+                "white": {
+                    "yardage": 348,
+                    "strokeIndex": 11
+                },
+                "red": {
+                    "yardage": 315,
+                    "strokeIndex": 11
+                }
+            }
+        },
+        {
+            "number": 8,
+            "par": 3,
+            "tees": {
+                "gold": {
+                    "yardage": 185,
+                    "strokeIndex": 13
+                },
+                "blue": {
+                    "yardage": 143,
+                    "strokeIndex": 13
+                },
+                "white": {
+                    "yardage": 125,
+                    "strokeIndex": 13
+                },
+                "red": {
+                    "yardage": 98,
+                    "strokeIndex": 13
+                }
+            }
+        },
+        {
+            "number": 9,
+            "par": 5,
+            "tees": {
+                "gold": {
+                    "yardage": 548,
+                    "strokeIndex": 9
+                },
+                "blue": {
+                    "yardage": 485,
+                    "strokeIndex": 9
+                },
+                "white": {
+                    "yardage": 469,
+                    "strokeIndex": 9
+                },
+                "red": {
+                    "yardage": 437,
+                    "strokeIndex": 9
+                }
+            }
+        },
+        {
+            "number": 10,
+            "par": 4,
+            "tees": {
+                "gold": {
+                    "yardage": 416,
+                    "strokeIndex": 8
+                },
+                "blue": {
+                    "yardage": 376,
+                    "strokeIndex": 8
+                },
+                "white": {
+                    "yardage": 345,
+                    "strokeIndex": 8
+                },
+                "red": {
+                    "yardage": 311,
+                    "strokeIndex": 8
+                }
+            }
+        },
+        {
+            "number": 11,
+            "par": 5,
+            "tees": {
+                "gold": {
+                    "yardage": 512,
+                    "strokeIndex": 15
+                },
+                "blue": {
+                    "yardage": 461,
+                    "strokeIndex": 6
+                },
+                "white": {
+                    "yardage": 440,
+                    "strokeIndex": 6
+                },
+                "red": {
+                    "yardage": 421,
+                    "strokeIndex": 6
+                }
+            }
+        },
+        {
+            "number": 12,
+            "par": 3,
+            "tees": {
+                "gold": {
+                    "yardage": 159,
+                    "strokeIndex": 18
+                },
+                "blue": {
+                    "yardage": 118,
+                    "strokeIndex": 18
+                },
+                "white": {
+                    "yardage": 108,
+                    "strokeIndex": 18
+                },
+                "red": {
+                    "yardage": 93,
+                    "strokeIndex": 18
+                }
+            }
+        },
+        {
+            "number": 13,
+            "par": 4,
+            "tees": {
+                "gold": {
+                    "yardage": 414,
+                    "strokeIndex": 2
+                },
+                "blue": {
+                    "yardage": 389,
+                    "strokeIndex": 12
+                },
+                "white": {
+                    "yardage": 360,
+                    "strokeIndex": 12
+                },
+                "red": {
+                    "yardage": 339,
+                    "strokeIndex": 12
+                }
+            }
+        },
+        {
+            "number": 14,
+            "par": 4,
+            "tees": {
+                "gold": {
+                    "yardage": 424,
+                    "strokeIndex": 2
+                },
+                "blue": {
+                    "yardage": 388,
+                    "strokeIndex": 2
+                },
+                "white": {
+                    "yardage": 360,
+                    "strokeIndex": 2
+                },
+                "red": {
+                    "yardage": 342,
+                    "strokeIndex": 2
+                }
+            }
+        },
+        {
+            "number": 15,
+            "par": 5,
+            "tees": {
+                "gold": {
+                    "yardage": 529,
+                    "strokeIndex": 10
+                },
+                "blue": {
+                    "yardage": 464,
+                    "strokeIndex": 10
+                },
+                "white": {
+                    "yardage": 441,
+                    "strokeIndex": 10
+                },
+                "red": {
+                    "yardage": 419,
+                    "strokeIndex": 10
+                }
+            }
+        },
+        {
+            "number": 16,
+            "par": 3,
+            "tees": {
+                "gold": {
+                    "yardage": 194,
+                    "strokeIndex": 14
+                },
+                "blue": {
+                    "yardage": 163,
+                    "strokeIndex": 14
+                },
+                "white": {
+                    "yardage": 142,
+                    "strokeIndex": 14
+                },
+                "red": {
+                    "yardage": 117,
+                    "strokeIndex": 14
+                }
+            }
+        },
+        {
+            "number": 17,
+            "par": 4,
+            "tees": {
+                "gold": {
+                    "yardage": 380,
+                    "strokeIndex": 4
+                },
+                "blue": {
+                    "yardage": 370,
+                    "strokeIndex": 4
+                },
+                "white": {
+                    "yardage": 318,
+                    "strokeIndex": 4
+                },
+                "red": {
+                    "yardage": 298,
+                    "strokeIndex": 4
+                }
+            }
+        },
+        {
+            "number": 18,
+            "par": 4,
+            "tees": {
+                "gold": {
+                    "yardage": 400,
+                    "strokeIndex": 16
+                },
+                "blue": {
+                    "yardage": 370,
+                    "strokeIndex": 16
+                },
+                "white": {
+                    "yardage": 341,
+                    "strokeIndex": 16
+                },
+                "red": {
+                    "yardage": 309,
+                    "strokeIndex": 16
+                }
+            }
+        }
+    ]
+}

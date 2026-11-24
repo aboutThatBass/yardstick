@@ -10,7 +10,10 @@
 export interface Hole {
     number: number;
     par: number;
-    yardages: Record<string, number>;
+    tees: Record<string, {
+        yardage: number;
+        strokeIndex: number | null;
+    }>;
     image?: string;
 }
 
@@ -19,6 +22,8 @@ export interface Course {
     name: string;
     location: string;
     image?: string;
+    courseRatings: Record<string, number | null>; //this is the official difficulty rating NOT user reviews
+    slopes: Record<string, number | null>;
     holes: Hole[];
 }
 
@@ -86,3 +91,5 @@ export interface Round {
     currentHole: number;
     holes: HoleResult[];
 }
+
+export type RoundLength = 'all' | 'front' | 'back';
