@@ -105,7 +105,18 @@
         result={currentResult}
         onShot={addShot}
         onUndo={undoShot}
-        onFinish={() => screen = 'details'}
+        onFinish={() => {
+            if (currentResult?.shots.length === 0) {
+                nextHole();
+                screen = !roundState.activeRound
+                    ? 'course'
+                    : roundState.activeRound.completedAt
+                        ? 'summary'
+                        : 'hole';
+            } else {
+                screen = 'details';
+            }
+        }}
     />
 
 {:else if screen === 'details' && currentResult}

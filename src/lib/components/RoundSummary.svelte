@@ -13,18 +13,22 @@
         round.holes.filter(hole => hole.completed)
     );
 
+    let playedHoles = $derived(
+        holes.filter(hole => hole.shots.length > 0)
+    );
+
     let par = $derived(
-        holes.reduce((total, hole) => total + hole.par, 0)
+        playedHoles.reduce((total, hole) => total + hole.par, 0)
     );
 
     let strokes = $derived(
-        holes.reduce((total, hole) => total + hole.shots.length, 0)
+        playedHoles.reduce((total, hole) => total + hole.shots.length, 0)
     );
 
     let score = $derived(strokes - par);
 
     let fairways = $derived(
-        holes.filter(hole => hole.par > 3 && hole.fairway !== null)
+        playedHoles.filter(hole => hole.par > 3)
     );
 
     let fairwayPercentage = $derived(
@@ -36,9 +40,7 @@
             : null
     );
 
-    let greens = $derived(
-        holes.filter(hole => hole.gir !== null)
-    );
+    let greens = $derived(playedHoles);
 
     let girPercentage = $derived(
         greens.length
@@ -50,7 +52,7 @@
     );
 
     let putts = $derived(
-        round.holes.reduce((sum, hole) =>
+        holes.reduce((sum, hole) =>
             sum + (hole.putts ??
                 hole.shots.filter(shot => shot.type === 'putt').length),
             0
@@ -58,8 +60,8 @@
     );
 
     let penalties = $derived(
-        round.holes.reduce((sum, hole) =>
-            sum + (hole.putts ??
+        holes.reduce((sum, hole) =>
+            sum + (hole.penalties ??
                 hole.shots.filter(shot => shot.type === 'penalty').length),
             0
         )
@@ -82,13 +84,15 @@
     );
 
     function getTotals(nine: Round['holes']) {
+        const played = nine.filter(hole => hole.shots.length > 0);
+
         return {
-            par: nine.reduce((sum, hole) => sum + hole.par, 0),
-            strokes: nine.reduce((sum, hole) => sum + hole.shots.length, 0),
-            putts: nine.reduce(
-                (sum, hole) => sum + hole.shots.filter(
-                    shot => shot.type === 'putt'
-                ).length, 0
+            par: played.reduce((sum, hole) => sum + hole.par, 0),
+            strokes: played.reduce((sum, hole) => sum + hole.shots.length, 0),
+            putts: played.reduce((sum, hole) =>
+                sum + (hole.putts ??
+                    hole.shots.filter(shot => shot.type === 'putt').length),
+                0
             )
         };
     }
@@ -145,14 +149,14 @@
             <th>Strokes</th>
 
             {#each frontNine as hole}
-                <td>{hole.shots.length}</td>
+                <td>{hole.shots.length || '-'}</td>
             {/each}
             {#if frontNine.length}
                 <td>{out.strokes}</td>
             {/if}
 
             {#each backNine as hole}
-                <td>{hole.shots.length}</td>
+                <td>{hole.shots.length || '-'}</td>
             {/each}
             {#if backNine.length}
                 <td>{inward.strokes}</td>
@@ -165,14 +169,22 @@
             <th>Putts</th>
 
             {#each frontNine as hole}
-                <td>{hole.shots.filter(s => s.type === 'putt').length}</td>
+                <td>
+                    {hole.shots.length
+                        ? (hole.putts ?? hole.shots.filter(s => s.type === 'putt').length)
+                        : '–'}
+                </td>
             {/each}
             {#if frontNine.length}
                 <td>{out.putts}</td>
             {/if}
 
             {#each backNine as hole}
-                <td>{hole.shots.filter(s => s.type === 'putt').length}</td>
+                <td>
+                    {hole.shots.length
+                        ? (hole.putts ?? hole.shots.filter(s => s.type === 'putt').length)
+                        : '–'}
+                </td>
             {/each}
             {#if backNine.length}
                 <td>{inward.putts}</td>

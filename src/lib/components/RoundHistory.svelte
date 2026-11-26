@@ -16,7 +16,9 @@
 
     {#each roundHistory as round (round.id)}
         {@const course = getCourse(round.courseId)}
-        {@const holes = round.holes.filter(hole => hole.completed)}
+        {@const holes = round.holes.filter(
+            hole => hole.completed && hole.shots.length > 0
+        )}
         {@const strokes = holes.reduce((sum, hole) => sum + hole.shots.length, 0)}
         {@const par = holes.reduce((sum, hole) => sum + hole.par, 0)}
         {@const score = strokes - par}

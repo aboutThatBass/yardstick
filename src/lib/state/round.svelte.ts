@@ -105,7 +105,9 @@ export function endRound() {
     if (!roundState.activeRound) return;
     if (roundState.activeRound.completedAt) return;
 
-    if (!roundState.activeRound.holes.some(hole => hole.completed)) {
+    if (!roundState.activeRound.holes.some(
+        hole => hole.completed && hole.shots.length > 0
+    )) {
         cancelRound();
         return;
     }
