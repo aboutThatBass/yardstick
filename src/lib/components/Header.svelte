@@ -1,5 +1,19 @@
 <script lang="ts">
-    let { roundActive = false } = $props();
+    interface Props {
+        roundActive: boolean;
+        onEndRound: () => void;
+        onCancelRound: () => void;
+        onHistory: () => void;
+    }
+
+    let {
+        roundActive,
+        onEndRound,
+        onCancelRound,
+        onHistory
+    }: Props = $props();
+
+    let menuOpen = $state(false);
 </script>
 
 
@@ -7,14 +21,26 @@
 <header>
     <h1>Yardstick</h1>
 
-    <details>
+    <details bind:open={menuOpen}>
         <summary aria-label="Menu">⋮</summary>
 
-        <button>Settings</button>
+        <button onclick={() => {
+            menuOpen = false;
+            onHistory();
+        }}>Round History</button>
+
+        <button onclick={() => menuOpen = false}>Settings</button>
 
         {#if roundActive}
-            <button>Finish round</button>
-            <button>Cancel round</button>
+            <button onclick={() => {
+                menuOpen = false;
+                onEndRound();
+            }}>Finish round</button>
+
+            <button onclick={() => {
+                menuOpen = false;
+                onCancelRound();
+            }}>Cancel round</button>
         {/if}
     </details>
 </header>

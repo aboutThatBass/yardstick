@@ -25,6 +25,8 @@ export function createRound(
         shots: [],
         chips: null,
         sandShots: null,
+        putts: null,
+        penalties: null,
         fairway: null,
         gir: null,
         completed: false

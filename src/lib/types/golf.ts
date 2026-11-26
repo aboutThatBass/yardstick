@@ -29,7 +29,7 @@ export interface Course {
 
 // ---------- SHOT TRACKING ----------
 
-export type ShotType = 'stroke' | 'putt' | 'penalty';
+export type ShotType = 'stroke' | 'putt' | 'penalty' | 'chip' | 'sand';
 
 export interface Shot {
     id: string;
@@ -72,6 +72,8 @@ export interface HoleResult {
     // Optional post-hole statistics
     chips: number | null;
     sandShots: number | null;
+    putts: number | null;
+    penalties: number | null;
     fairway: FairwayResult;
     gir: GirResult;
 

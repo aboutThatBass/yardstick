@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { HoleResult } from '#lib/types/golf.js';
+    import type { HoleResult, ShotType } from '#lib/types/golf.js';
 
     interface Props {
         result: HoleResult;
@@ -13,7 +13,19 @@
     let strokes = $derived(result.shots.length);
 
     let putts = $derived(
-        result.shots.filter(shot => shot.type === 'putt').length
+        result.putts ?? result.shots.filter(shot => shot.type === 'putt').length
+    );
+
+    let chips = $derived(
+        result.chips ?? result.shots.filter(shot => shot.type === 'chip').length
+    );
+
+    let sandShots = $derived(
+        result.sandShots ?? result.shots.filter(shot => shot.type === 'sand').length
+    );
+
+   let penalties = $derived(
+        result.penalties ?? result.shots.filter(shot => shot.type === 'penalty').length
     );
 
     //autofills green in regulation if the first putt is recorded <= par -2 strokes
@@ -40,6 +52,7 @@
         <span>Par: {result.par}</span>
         <span>Strokes: {strokes}</span>
         <span>Putts: {putts}</span>
+        <span>Penalties: {penalties}</span>
     </div>
 
     {#if result.par > 3}
@@ -75,16 +88,30 @@
     </fieldset>
 
     <div class="counter">
+        <span>Putts</span>
+
+        <button onclick={() => onUpdate({
+            putts: Math.max(0, putts - 1)
+        })}>−</button>
+
+        <span>{putts}</span>
+
+        <button onclick={() => onUpdate({
+            putts: putts + 1
+        })} disabled={putts + penalties >= strokes}>+</button>
+    </div>
+    
+    <div class="counter">
         <span>Chips</span>
 
         <button onclick={() => onUpdate({
-            chips: Math.max(0, (result.chips ?? 0) - 1)
+            chips: Math.max(0, chips - 1)
         })}>−</button>
 
-        <span>{result.chips ?? 0}</span>
+        <span>{chips}</span>
 
         <button onclick={() => onUpdate({
-            chips: (result.chips ?? 0) + 1
+            chips: chips + 1
         })}>+</button>
     </div>
 
@@ -92,18 +119,32 @@
         <span>Sand Shots</span>
 
         <button onclick={() => onUpdate({
-            sandShots: Math.max(0, (result.sandShots ?? 0) - 1)
+            sandShots: Math.max(0, sandShots - 1)
         })}>−</button>
 
-        <span>{result.sandShots ?? 0}</span>
+        <span>{sandShots}</span>
 
         <button onclick={() => onUpdate({
-            sandShots: (result.sandShots ?? 0) + 1
+            sandShots: sandShots + 1
         })}>+</button>
     </div>
 
+    <div class="counter">
+        <span>Penalties</span>
+
+        <button onclick={() => onUpdate({
+            penalties: Math.max(0, penalties - 1)
+        })}>−</button>
+
+        <span>{penalties}</span>
+
+        <button onclick={() => onUpdate({
+            penalties: penalties + 1
+        })} disabled={putts + penalties >= strokes}>+</button>
+    </div>
+
     <button onclick={() => {
-        onUpdate({ gir });
+        onUpdate({ gir, chips, sandShots });
         onNext();
     }}>
         Next Hole

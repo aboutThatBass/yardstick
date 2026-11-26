@@ -23,14 +23,6 @@
 
     let score = $derived(strokes - par);
 
-    let putts = $derived(
-        holes.reduce(
-            (total, hole) => total + hole.shots.filter(
-                shot => shot.type === 'putt'
-            ).length, 0
-        )
-    );
-
     let fairways = $derived(
         holes.filter(hole => hole.par > 3 && hole.fairway !== null)
     );
@@ -57,20 +49,28 @@
             : null
     );
 
+    let putts = $derived(
+        round.holes.reduce((sum, hole) =>
+            sum + (hole.putts ??
+                hole.shots.filter(shot => shot.type === 'putt').length),
+            0
+        )
+    );
+
+    let penalties = $derived(
+        round.holes.reduce((sum, hole) =>
+            sum + (hole.putts ??
+                hole.shots.filter(shot => shot.type === 'penalty').length),
+            0
+        )
+    );
+
     let chips = $derived(
         holes.reduce((total, hole) => total + (hole.chips ?? 0), 0)
     );
 
     let sandShots = $derived(
         holes.reduce((total, hole) => total + (hole.sandShots ?? 0), 0)
-    );
-
-    let penalties = $derived(
-        holes.reduce(
-            (total, hole) => total + hole.shots.filter(
-                shot => shot.type === 'penalty'
-            ).length, 0
-        )
     );
 
     let frontNine = $derived(

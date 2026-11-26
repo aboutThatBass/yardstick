@@ -1,42 +1,10 @@
-<!--
-    TODO: Shot Events Panel
-
-    Add a small button/tab on the right edge of the screen.
-    Pressing it reveals a secondary panel, eventually with
-    a horizontal swipe/slide animation.
-
-    Create a separate ShotEvents.svelte component containing:
-        - Water hazard
-        - Out of bounds
-        - Sand shot
-        - Drop / relief
-
-    The purpose is to record exceptions to normal shot
-    progression without cluttering the primary play screen.
-
-    Not all events increment the stroke count:
-        - Water and OB may incur penalty strokes.
-        - Sand shots classify a physical stroke.
-        - Drops may be free or penalized.
-
-    Future GPS integration must account for discontinuities
-    in ball position caused by drops, penalties and relief
-    so that relocation is not recorded as shot distance.
-
-    Panel visibility should be managed locally in PlayHole.
-    All round data mutations should use callbacks to the
-    centralized round state in +page.svelte.
-
-    Keep ordinary TAP and Putt interactions simple.
-    Return to the primary play screen after recording an event.
--->
-
 <script lang="ts">
     import type {
         Hole,
         HoleResult,
         ShotType
     } from '#lib/types/golf.js';
+    import SpecialShots from '#lib/components/SpecialShots.svelte';
 
     interface Props {
         hole: Hole;
@@ -59,6 +27,8 @@
     let putts = $derived(
         result.shots.filter(shot => shot.type === 'putt').length
     );
+
+    let showSpecialShots = $state(false);
 </script>
 
 <section class="play-hole">
@@ -78,13 +48,18 @@
     </div>
 
     <div class="shot-controls">
-        <button onclick={() => onShot('stroke')}>
-            TAP
-        </button>
+        {#if showSpecialShots}
+            <SpecialShots
+                onShot={onShot}
+                onBack={() => showSpecialShots = false}
+            />
+        {:else}
+            <button onclick={() => onShot('stroke')}>TAP</button>
 
-        <button onclick={() => onShot('putt')}>
-            Putt
-        </button>
+            <button onclick={() => showSpecialShots = true}>
+                More Shots
+            </button>
+        {/if}
     </div>
 
     <div class="hole-status">
@@ -99,5 +74,4 @@
             Finish Hole
         </button>
     </div>
-
 </section>

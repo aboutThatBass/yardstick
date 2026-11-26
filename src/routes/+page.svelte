@@ -4,122 +4,154 @@
     import PlayHole from '#lib/components/PlayHole.svelte'
     import HoleDetails from '#lib/components/HoleDetails.svelte';
     import RoundSummary from '#lib/components/RoundSummary.svelte';
-    import {createRound} from '#lib/utils/createRound.ts'
-    import type { Course, RoundLength, Round, ShotType, HoleResult }from '#lib/types/golf.js';
+    import RoundHistory from '#lib/components/RoundHistory.svelte';
+    import {
+        roundState,
+        getCurrentHole,
+        getCurrentResult,
+        selectCourse,
+        startRound,
+        addShot,
+        undoShot,
+        updateHole,
+        nextHole,
+        closeRound,
+        loadRounds,
+        saveRounds,
+        endRound,
+        cancelRound
+    } from '#lib/state/round.svelte.js';
+    import type { Round } from '#lib/types/golf.js'
+    import { getCourse } from '#lib/data/courses/index.js'
+    import Header from '#lib/components/Header.svelte';
+    import { onMount } from 'svelte';
 
-    type Screen = 'course' | 'setup' | 'hole' | 'details' | 'summary';
+    type Screen = 'course' | 'setup' | 'hole' | 'details' 
+        | 'summary' | 'history' | 'history-summary';
+    let currentHole = $derived(getCurrentHole());
+    let currentResult = $derived(getCurrentResult());
 
     let screen = $state<Screen>('course');
-    let selectedCourse = $state<Course | null>(null);
-    let activeRound = $state<Round | null>(null);
-
-    //static course data
-    let currentHole = $derived(
-        selectedCourse?.holes.find(
-            hole => hole.number === activeRound?.currentHole
-        )
+    let loaded = $state(false);
+   
+    let roundInProgress = $derived(
+        roundState.activeRound !== null &&
+        !roundState.activeRound.completedAt
     );
 
-    //player's performance
-    let currentResult = $derived(
-        activeRound?.holes.find(
-            hole => hole.holeNumber === activeRound?.currentHole
-        )
+    let selectedRound = $state<Round | null>(null);
+
+    let historyCourse = $derived(
+        selectedRound ? getCourse(selectedRound.courseId) : null
     );
 
-    function selectCourse(course: Course) {
-        selectedCourse = course;
-        screen = 'setup';
-    }
+    onMount(() => {
+        loadRounds();
 
-    function startRound(tee: string, length: RoundLength) {
-        if (!selectedCourse) return;
-
-        activeRound = createRound(selectedCourse, tee, length);
-        screen = 'hole';
-
-        console.log(activeRound);
-    }
-
-    function addShot(type: ShotType) {
-        if (!currentResult) return;
-
-        currentResult.shots.push({
-            id: crypto.randomUUID(),
-            type,
-            timestamp: new Date().toISOString()
-        });
-    }
-
-    function undoShot() {
-        currentResult?.shots.pop();
-    }
-
-    function finishHole() {
-        screen = 'details';
-    }
-
-    function updateHole(changes: Partial<HoleResult>) {
-        if (!currentResult) return;
-
-        Object.assign(currentResult, changes);
-    }
-
-    function nextHole() {
-        if (!activeRound || !currentResult) return;
-
-        currentResult.completed = true;
-
-        const currentIndex = activeRound.holes.findIndex(
-            hole => hole.holeNumber === activeRound?.currentHole
-        );
-
-        const next = activeRound.holes[currentIndex + 1];
-
-        if (next) {
-            activeRound.currentHole = next.holeNumber;
-            screen = 'hole';
-        } else {
-            activeRound.completedAt = new Date().toISOString();
-            screen = 'summary';
+        if (roundState.activeRound) {
+                screen = roundState.activeRound.completedAt
+                    ? 'summary'
+                    : 'hole';
         }
-    }
 
-    function closeRound() {
-        activeRound = null;
-        selectedCourse = null;
-        screen = 'course';
-    }
+        loaded = true;
+    });
+
+    $effect(() => {
+        if (loaded) {
+            saveRounds();
+        }
+    });
 </script>
 
-{#if screen === 'course'}
-    <CourseSelect onSelect={selectCourse} />
+<Header
+    roundActive={roundInProgress}
+    onEndRound={() => {
+        if (confirm('Finish this round?')) {
+            endRound();
+            screen = roundState.activeRound ? 'summary' : 'course';
+        }
+    }}
+    onCancelRound={() => {
+        if (confirm('Discard this round?')) {
+            cancelRound();
+            screen = 'course';
+        }
+    }}
+    onHistory={() => screen = 'history'}
+/>
 
-{:else if screen === 'setup' && selectedCourse}
+{#if screen === 'course'}
+    <CourseSelect
+        onSelect={(course) => {
+            selectCourse(course);
+            screen = 'setup';
+        }}
+    />
+
+{:else if screen === 'setup' && roundState.selectedCourse}
     <RoundSetup
-        course={selectedCourse}
-        onStart={startRound}
+        course={roundState.selectedCourse}
+        onStart={(tee, length) => {
+            startRound(tee, length);
+            screen = 'hole';
+        }}
         onBack={() => screen = 'course'}
     />
+
 {:else if screen === 'hole' && currentHole && currentResult}
     <PlayHole
         hole={currentHole}
         result={currentResult}
         onShot={addShot}
         onUndo={undoShot}
-        onFinish={finishHole}
+        onFinish={() => screen = 'details'}
     />
+
 {:else if screen === 'details' && currentResult}
     <HoleDetails
         result={currentResult}
         onUpdate={updateHole}
-        onNext={nextHole}
+        onNext={() => {
+            nextHole();
+            screen = roundState.activeRound?.completedAt
+                ? 'summary'
+                : 'hole';
+        }}
         onBack={() => screen = 'hole'}
     />
-{:else if screen === 'summary' && activeRound && selectedCourse}
+
+{:else if screen === 'summary' && roundState.activeRound && roundState.selectedCourse}
     <RoundSummary
-        course={selectedCourse}
-        round={activeRound}
-        onDone={closeRound}
+        course={roundState.selectedCourse}
+        round={roundState.activeRound}
+        onDone={() => {
+            closeRound();
+            screen = 'course';
+        }}
+    />
+{:else if screen === 'history'}
+    <RoundHistory
+        onSelect={(round) => {
+            selectedRound = round;
+            screen = 'history-summary';
+        }}
+        onBack={() => {
+            screen = roundState.activeRound
+                ? roundState.activeRound.completedAt
+                    ? 'summary'
+                    : 'hole'
+                : 'course';
+        }}
+    />
+
+{:else if screen === 'history-summary' && selectedRound && historyCourse}
+    <RoundSummary
+        course={historyCourse}
+        round={selectedRound}
+        onDone={() => {
+            selectedRound = null;
+            screen = 'history';
+        }}
     />
 {/if}
