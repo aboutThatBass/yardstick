@@ -43,16 +43,11 @@
 </script>
 
 <section class="hole-details">
-
-    <button onclick={onBack}>Back</button>
-
     <h1>Hole {result.holeNumber}</h1>
 
     <div class="hole-score">
         <span>Par: {result.par}</span>
         <span>Strokes: {strokes}</span>
-        <span>Putts: {putts}</span>
-        <span>Penalties: {penalties}</span>
     </div>
 
     {#if result.par > 3}
@@ -143,11 +138,124 @@
         })} disabled={putts + penalties >= strokes}>+</button>
     </div>
 
-    <button onclick={() => {
-        onUpdate({ gir, chips, sandShots });
-        onNext();
-    }}>
-        Next Hole
-    </button>
-
+    <div class="navigation">
+        <button class="back" onclick={onBack}>Back</button>
+        <button class="next-hole" onclick={() => {
+            onUpdate({ gir, chips, sandShots });
+            onNext();
+        }}>
+            Next Hole
+        </button>
+    </div>    
 </section>
+
+<style>
+    .hole-details {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    padding: var(--space-lg);
+}
+
+h1 {
+    margin: 0;
+    text-align: center;
+    font-size: var(--text-header);
+}
+
+.hole-score {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+    text-align: center;
+}
+
+.hole-score span {
+    font-size: var(--text-xl);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+fieldset {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-xs);
+
+    border: none;
+    margin: 0;
+    padding: var(--space-xs);
+    min-width: 0;
+
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+}
+
+legend {
+    font-size: var(--space-md);
+    font-weight: 600;
+    margin-bottom: var(--space-sm);
+    padding: 0;
+}
+
+fieldset button {
+    background: transparent;
+    box-shadow: none;
+    padding: var(--space-sm) 0;
+
+    font-size: var(--text-md);
+    text-transform: capitalize;
+    color: var(--color-text-secondary);
+    border-radius: var(--radius-sm);
+}
+
+fieldset button.selected {
+    background: #f5f5f7;
+    color: #000;
+}
+
+.counter {
+    display: grid;
+    grid-template-columns: 1fr 3rem 2.5rem 3rem;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.counter span:first-child {
+    font-size: var(--text-lg);
+    font-weight: 500;
+}
+
+.counter span:nth-child(3) {
+    text-align: center;
+    font-size: var(--text-lg);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.counter button {
+    padding: 0;
+    font-size: var(--text-lg);
+    border-radius: var(--radius-sm);
+}
+
+.back {
+    min-height: 3.5rem;
+}
+
+.next-hole {
+    background: linear-gradient(
+        180deg,
+        #3478d6,
+        #2059ad
+    );
+    min-height: 3.5rem;
+}
+
+.navigation {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+}
+</style>

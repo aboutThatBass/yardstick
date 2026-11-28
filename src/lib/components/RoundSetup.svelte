@@ -43,52 +43,161 @@
 
 <section class="round-setup">
 
-    <button onclick={onBack}>Back</button>
+    <button class="back" onclick={onBack}>
+        ‹ Back
+    </button>
 
-    <h1>{course.name}</h1>
-    <p>{course.location}</p>
+    <div class="course-heading">
+        <h1>{course.name}</h1>
+        <p>{course.location}</p>
+    </div>
 
     <div class="round-preview">
-        <span>Par: {par}</span>
-        <span>Yardage: {getYardage(selectedTee).toLocaleString()}</span>
+        <div>
+            <small>Yardage</small>
+            <strong>{getYardage(selectedTee).toLocaleString()}</strong>
+        </div>
+
+        <div>
+            <small>Par</small>
+            <strong>{par}</strong>
+        </div>
 
         {#if roundLength === 'all'}
-            <span>Rating: {rating ?? '—'}</span>
-            <span>Slope: {slope ?? '—'}</span>
+            <div>
+                <small>Rating</small>
+                <strong>{rating ?? '—'}</strong>
+            </div>
+
+            <div>
+                <small>Slope</small>
+                <strong>{slope ?? '—'}</strong>
+            </div>
         {/if}
     </div>
 
-    <label for="tee">Select Tee</label>
+    <fieldset>
+        <legend>Select Tee</legend>
 
-    <select id="tee" bind:value={selectedTee}>
-        {#each tees as tee}
-            <option value={tee}>{tee}</option>
-        {/each}
-    </select>
+        <div class="segmented">
+            {#each tees as tee}
+                <label>
+                    <input
+                        type="radio"
+                        bind:group={selectedTee}
+                        value={tee}
+                    />
+                    <span>{tee}</span>
+                </label>
+            {/each}
+        </div>
+    </fieldset>
 
     <fieldset>
         <legend>Holes to Play</legend>
 
-        <label>
-            <input type="radio" bind:group={roundLength} value="all" />
-            {course.holes.length} Holes
-        </label>
-
-        {#if course.holes.length === 18}
+        <div class="segmented">
             <label>
-                <input type="radio" bind:group={roundLength} value="front" />
-                Front 9
+                <input type="radio"
+                    bind:group={roundLength} value="all" />
+                <span>{course.holes.length} Holes</span>
             </label>
 
-            <label>
-                <input type="radio" bind:group={roundLength} value="back" />
-                Back 9
-            </label>
-        {/if}
+            {#if course.holes.length === 18}
+                <label>
+                    <input type="radio"
+                        bind:group={roundLength} value="front" />
+                    <span>Front 9</span>
+                </label>
+
+                <label>
+                    <input type="radio"
+                        bind:group={roundLength} value="back" />
+                    <span>Back 9</span>
+                </label>
+            {/if}
+        </div>
     </fieldset>
 
-    <button onclick={() => onStart(selectedTee, roundLength)}>
+    <button class="primary"
+        onclick={() => onStart(selectedTee, roundLength)}>
         Start Round
     </button>
 
 </section>
+
+<style>
+    .round-setup {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xl);
+        padding: var(--space-lg);
+    }
+
+    .back {
+        align-self: flex-start;
+        background: transparent;
+        box-shadow: none;
+        padding-inline: 0;
+        font-size: var(--text-base);
+    }
+
+    h1 {
+        margin: 0;
+        font-size: var(--text-xl);
+        letter-spacing: -0.03em;
+    }
+
+    p {
+        margin: var(--space-xs) 0 0;
+        color: var(--color-text-secondary);
+    }
+
+    .round-preview {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-lg);
+
+        padding: var(--space-lg);
+        background: var(--color-surface);
+        border-radius: var(--radius-lg);
+    }
+
+    .round-preview > div {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+    }
+
+    .round-preview small {
+        color: var(--color-text-secondary);
+        font-size: var(--text-sm);
+    }
+
+    .round-preview strong {
+        font-size: var(--text-xl);
+        font-variant-numeric: tabular-nums;
+        font-weight: 650;
+    }
+
+    .round-preview > div:nth-child(-n+2) strong {
+        font-size: clamp(2rem, 6vw, 3rem);
+        letter-spacing: -0.04em;
+    }
+
+    fieldset {
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: none;
+    }
+
+    legend {
+        margin-bottom: var(--space-sm);
+        font-weight: 600;
+    }
+
+    .primary {
+        width: 100%;
+    }
+</style>

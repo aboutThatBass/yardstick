@@ -1,0 +1,171 @@
+:root {
+    /* Colors */
+    --color-background: #000000;
+    --color-surface: #1c1c1e;
+    --color-text: #ffffff;
+    --color-text-secondary: #a1a1aa;
+    --color-brand: #ffd60a;
+
+    /* Spacing */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+
+    /* Geometry */
+    --radius-sm: 0.75rem;
+    --radius-md: 1.25rem;
+    --radius-lg: 1.75rem;
+
+    /* Typography */
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.25rem;
+    --text-xl: 1.75rem;
+    --text-xxl: 2.25rem;
+    --text-header: 3rem;
+    --text-display: clamp(3rem, 12vw, 6rem);
+
+    /* Interaction */
+    --touch-target: 3rem;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", system-ui, sans-serif;
+}
+
+.app-shell {
+    width: 100%;
+    max-width: var(--app-max-width);
+    min-height: 100dvh;
+    margin-inline: auto;
+}
+
+/* Shared interactive elements */
+
+button {
+    appearance: none;
+    font: inherit;
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--color-text);
+
+    min-height: var(--touch-target);
+    padding: var(--space-md) var(--space-lg);
+
+    border: none;
+    border-radius: var(--radius-md);
+
+    background: linear-gradient(
+        180deg,
+        #38383b,
+        #202022
+    );
+
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%);
+
+    cursor: pointer;
+    touch-action: manipulation;
+
+    transition:
+        transform 120ms ease,
+        filter 120ms ease;
+}
+
+button.primary {
+    color: var(--color-background);
+
+    background: linear-gradient(
+        180deg,
+        #ffffff,
+        #dadadd
+    );
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.97);
+    filter: brightness(0.85);
+}
+
+button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    button {
+        transition: none;
+    }
+}
+
+/* Segmented controls */
+
+.segmented {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+
+    padding: var(--space-xs);
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+}
+
+.segmented label {
+    position: relative;
+    flex: 1 1 auto;
+    cursor: pointer;
+}
+
+.segmented input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.segmented span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: var(--touch-target);
+    padding: var(--space-sm) var(--space-md);
+
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    text-align: center;
+    text-transform: capitalize;
+
+    transition: background 120ms ease, color 120ms ease;
+}
+
+.segmented input:checked + span {
+    background: var(--color-text);
+    color: var(--color-background);
+}
+
+.segmented input:focus-visible + span {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .segmented span {
+        transition: none;
+    }
+}

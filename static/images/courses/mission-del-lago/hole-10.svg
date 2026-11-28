@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 410" role="img" aria-label="Illustrative MDL hole 10, par 4">
+<g transform="translate(0 12.5)">
+<path d="M120 330 Q 122 230 122 200 T 81 82" fill="none" stroke="#172b22" stroke-width="66" stroke-linecap="round"/>
+<path d="M120 330 Q 122 230 122 200 T 81 82" fill="none" stroke="#345943" stroke-width="36" stroke-linecap="round"/>
+<ellipse cx="53" cy="78" rx="10" ry="11" transform="rotate(-3 53 78)" fill="#b4a17b"/>
+<ellipse cx="108" cy="86" rx="11" ry="15" transform="rotate(-9 108 86)" fill="#b4a17b"/>
+<ellipse cx="97" cy="212" rx="9" ry="14" transform="rotate(-10 97 212)" fill="#b4a17b"/>
+<ellipse cx="81" cy="70" rx="21" ry="25" transform="rotate(33 81 70)" fill="#65956c"/>
+<rect x="108" y="338" width="24" height="14" rx="5" fill="#65956c"/>
+<circle cx="81" cy="70" r="3.5" fill="#f5d547"/>
+</g></svg>

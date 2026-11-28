@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 410" role="img" aria-label="Illustrative hole 3, par 4">
+<g transform="translate(0 40.0)">
+<path d="M120 295 Q 92.0 214.0 92.0 179.0 T 168 60" fill="none" stroke="#172b22" stroke-width="70" stroke-linecap="round"/>
+<path d="M120 295 Q 92.0 214.0 92.0 179.0 T 168 60" fill="none" stroke="#345943" stroke-width="40" stroke-linecap="round"/>
+<path d="M32.0 157.0 q-18 19 -9 46 t27 17 q20 -13 12 -36 t-30 -27Z" fill="#294653"/>
+<ellipse cx="140" cy="66" rx="12" ry="11" transform="rotate(-9 140 66)" fill="#b4a17b"/>
+<ellipse cx="197" cy="54" rx="9" ry="17" transform="rotate(-40 197 54)" fill="#b4a17b"/>
+<ellipse cx="168" cy="48" rx="18" ry="20" transform="rotate(21 168 48)" fill="#65956c"/>
+<rect x="108" y="303" width="24" height="14" rx="5" fill="#65956c"/>
+<circle cx="168" cy="48" r="3.5" fill="#f5d547"/>
+</g></svg>

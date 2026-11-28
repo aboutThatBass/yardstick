@@ -2,6 +2,7 @@
     "id": "northern-hills",
     "name": "Northern Hills Golf Club",
     "location": "San Antonio, TX",
+    "image": "/images/courses/northern-hills/northern-hills-logo.png",
      "courseRatings": {
         "blue": 70.8,
         "white": 69.3,
@@ -16,6 +17,7 @@
         {
             "number": 1,
             "par": 5,
+            "image": "/images/courses/northern-hills/hole-01.svg",
             "tees": {
                 "blue": {
                     "yardage": 502,
@@ -34,6 +36,7 @@
         {
             "number": 2,
             "par": 4,
+            "image": "/images/courses/northern-hills/hole-02.svg",
             "tees": {
                 "blue": {
                     "yardage": 316,
@@ -52,6 +55,7 @@
         {
             "number": 3,
             "par": 4,
+            "image": "/images/courses/northern-hills/hole-03.svg",
             "tees": {
                 "blue": {
                     "yardage": 336,
@@ -70,6 +74,7 @@
         {
             "number": 4,
             "par": 3,
+            "image": "/images/courses/northern-hills/hole-04.svg",
             "tees": {
                 "blue": {
                     "yardage": 207,
@@ -88,6 +93,7 @@
         {
             "number": 5,
             "par": 4,
+            "image": "/images/courses/northern-hills/hole-05.svg",
             "tees": {
                 "blue": {
                     "yardage": 377,
@@ -106,6 +112,7 @@
         {
             "number": 6,
             "par": 5,
+            "image": "/images/courses/northern-hills/hole-06.svg",
             "tees": {
                 "blue": {
                     "yardage": 550,
@@ -124,6 +131,7 @@
         {
             "number": 7,
             "par": 4,
+            "image": "/images/courses/northern-hills/hole-07.svg",
             "tees": {
                 "blue": {
                     "yardage": 440,
@@ -142,6 +150,7 @@
         {
             "number": 8,
             "par": 4,
+            "image": "/images/courses/northern-hills/hole-08.svg",
             "tees": {
                 "blue": {
                     "yardage": 377,
@@ -160,6 +169,7 @@
         {
             "number": 9,
             "par": 3,
+            "image": "/images/courses/northern-hills/hole-09.svg",
             "tees": {
                 "blue": {
                     "yardage": 185,
@@ -178,6 +188,7 @@
         {
             "number": 10,
             "par": 5,
+            "image": "/images/courses/northern-hills/hole-10.svg",
             "tees": {
                 "blue": {
                     "yardage": 503,
@@ -196,6 +207,7 @@
         {
             "number": 11,
             "par": 4,
+            "image": "/images/courses/northern-hills/hole-11.svg",
             "tees": {
                 "blue": {
                     "yardage": 368,
@@ -214,6 +226,7 @@
         {
             "number": 12,
             "par": 4,
+            "image": "/images/courses/northern-hills/hole-12.svg",
             "tees": {
                 "blue": {
                     "yardage": 368,
@@ -232,6 +245,7 @@
         {
             "number": 13,
             "par": 4,
+            "image": "/images/courses/northern-hills/hole-13.svg",
             "tees": {
                 "blue": {
                     "yardage": 380,
@@ -250,6 +264,7 @@
         {
             "number": 14,
             "par": 3,
+            "image": "/images/courses/northern-hills/hole-14.svg",
             "tees": {
                 "blue": {
                     "yardage": 187,
@@ -268,6 +283,7 @@
         {
             "number": 15,
             "par": 4,
+            "image": "/images/courses/northern-hills/hole-15.svg",
             "tees": {
                 "blue": {
                     "yardage": 437,
@@ -286,6 +302,7 @@
         {
             "number": 16,
             "par": 4,
+            "image": "/images/courses/northern-hills/hole-16.svg",
             "tees": {
                 "blue": {
                     "yardage": 410,
@@ -304,6 +321,7 @@
         {
             "number": 17,
             "par": 5,
+            "image": "/images/courses/northern-hills/hole-17.svg",
             "tees": {
                 "blue": {
                     "yardage": 485,
@@ -322,6 +340,7 @@
         {
             "number": 18,
             "par": 3,
+            "image": "/images/courses/northern-hills/hole-18.svg",
             "tees": {
                 "blue": {
                     "yardage": 199,

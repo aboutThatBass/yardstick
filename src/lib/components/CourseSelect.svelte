@@ -21,3 +21,22 @@
     </div>
 
 </section>
+
+<style>
+    .course-select {
+        padding: var(--space-lg);
+    }
+
+    h1 {
+        margin: 0 0 var(--space-xl);
+        font-size: var(--text-xl);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+    }
+
+    .course-list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+    }
+</style>
