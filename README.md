@@ -1,56 +1,85 @@
-# sv
+# Yardstick
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+## Getting Started
 
-## Creating a project
-
-If you're seeing this, you've probably already done this step. Congrats!
+Make sure Node.js (20.19+ in the 20.x series, or 22.12+) and npm are installed. Open a terminal in the project root and run:
 
 ```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-npx sv@1.7.0 create --template minimal --types ts --install npm yardstick
-```
-
-## Adding features
-
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
+npm install
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
+Open **http://localhost:5173** in your browser.
 
-To create a production version of your app:
+### Windows PowerShell Workaround
+
+If PowerShell prevents npm from running due to its script execution policy, use the `.cmd` commands instead:
+
+```powershell
+npm.cmd install
+npm.cmd run dev
+```
+
+To stop the development server, press `Ctrl+C`.
+
+## About Yardstick
+
+Yardstick is a minimalist golf tracking application designed to make recording shots and tracking round statistics as simple and unobtrusive as possible.
+
+The goal is to spend less time interacting with an app and more time playing golf.
+
+## Features
+
+- 9-hole and 18-hole rounds
+- Course and tee selection
+- Golf hole maps
+- Stroke, putt, and penalty tracking
+- Fairway, GIR, and short-game statistics
+- Traditional scorecard and round summary
+- Round history
+
+## Technology Stack
+
+- Svelte 5
+- SvelteKit
+- TypeScript
+- Vite
+- JSON course data
+
+## Project Structure
+
+```text
+src/
+├── lib/
+│   ├── components/    UI components
+│   ├── data/          Golf course data
+│   ├── state/         Round state management
+│   ├── types/         TypeScript data models
+│   └── utils/         Utility functions
+│
+└── routes/            Application entry point
+
+static/                Images and static assets
+```
+
+## Additional Commands
+
+Check for TypeScript and Svelte errors:
+
+```sh
+npm run check
+```
+
+Create a production build:
 
 ```sh
 npm run build
 ```
 
-You can preview the production build with `npm run preview`.
+Preview the production build:
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+```sh
+npm run preview
+```
+
+Windows users experiencing PowerShell execution policy errors can substitute `npm.cmd` for `npm` in any of these commands.
